@@ -1,0 +1,153 @@
+html, body {
+  margin: 0;
+  width: 1920px;
+  height: 1080px;
+  overflow: hidden;
+  background: #000;
+  color: #fff;
+  font-family: "LG Smart UI", "Noto Sans Arabic", "Segoe UI", Tahoma, sans-serif;
+  cursor: none;
+}
+
+#stage {
+  position: absolute;
+  top: 0; left: 0;
+  width: 1920px;
+  height: 1080px;
+  overflow: hidden;
+  direction: ltr;
+}
+
+/* The video is 20% larger than the screen, so the channel logo, news line and clock at the edges are cut off. */
+#video {
+  position: absolute;
+  top: -108px; left: -192px;
+  width: 2304px;
+  height: 1296px;
+  object-fit: cover;
+  background: #000;
+}
+
+#overlay {
+  position: absolute;
+  top: 0; left: 0;
+  width: 1920px;
+  height: 1080px;
+  transition: opacity 0.6s, transform 2s;
+}
+#overlay.hidden { opacity: 0; }
+
+/* Bottom area: the clock and the prayer times, then an info line (dates, azan, reciter) at the very bottom. */
+#bottom {
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  height: 450px;
+  padding: 0 60px 28px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 22px;
+  background: linear-gradient(to top, rgba(0,0,0,0.85) 40%, rgba(0,0,0,0));
+}
+
+#info {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  text-shadow: 0 2px 8px #000;
+  white-space: nowrap;
+}
+#hijri { font-size: 40px; font-weight: bold; color: #f3d48a; }
+#dates .sep { font-size: 34px; opacity: 0.5; margin: 0 18px; }
+#greg  { font-size: 34px; opacity: 0.9; }
+#azan  { font-size: 40px; font-weight: bold; color: #f3d48a; }
+#reciter .label { font-size: 30px; opacity: 0.75; }
+#sheikh, #surah { font-size: 36px; font-weight: bold; }
+/* Reciter and surah: each can take the remote focus (gold box, like .p.next). The border is
+   always there (transparent), so the focus does not move the text. */
+#reciter .item {
+  display: inline-block; /* own box: Arabic letters do not join across items (المعيقليـ) */
+  padding: 2px 12px;
+  border: 3px solid transparent;
+  border-radius: 12px;
+}
+#itSurah, #itSettings { margin-right: 18px; }
+/* The settings item shows only while the remote focus is shown (.nav). */
+#reciter #itSettings { display: none; }
+#info.nav #itSettings { display: inline-block; }
+#reciter .item.focus {
+  background: rgba(176, 134, 40, 0.7);
+  border-color: #f3d48a;
+}
+#reciter .item.focus .label { opacity: 1; }
+/* The line has no room for the azan text and the reciter + surah together: during the azan
+   (#info.azan) the azan text takes their place, except while the focus is shown (.nav). */
+#info.azan #reciter, #info.azan.nav #azan { display: none; }
+#info.azan.nav #reciter { display: block; }
+#quality {
+  font-size: 24px;
+  direction: ltr;
+  padding: 2px 10px;
+  margin-left: 22px;
+  border: 1px solid rgba(255,255,255,0.4);
+  border-radius: 8px;
+  opacity: 0.7;
+}
+
+#main {
+  display: flex;
+  align-items: flex-end;
+  gap: 50px;
+}
+
+#status {
+  position: absolute;
+  top: 480px; left: 0; right: 0;
+  text-align: center;
+  font-size: 40px;
+  text-shadow: 0 2px 10px #000;
+}
+
+
+/* Fixed widths: the changing digits must not move the prayer boxes. */
+#clock {
+  display: flex;
+  align-items: baseline;
+  justify-content: flex-end;
+  flex: 0 0 560px;
+  direction: ltr;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+  text-shadow: 0 3px 12px #000;
+  line-height: 1;
+}
+#hm   { font-size: 150px; font-weight: bold; }
+#sec  { font-size: 50px; margin-left: 8px; opacity: 0.8; display: inline-block; width: 64px; text-align: center; }
+#ampm { font-size: 46px; margin-left: 14px; color: #f3d48a; }
+
+#prayers {
+  flex: 1;
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.p {
+  flex: 1 1 0;
+  min-width: 0;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+  padding: 16px 8px 18px;
+  border-radius: 18px;
+  background: rgba(0,0,0,0.35);
+  border: 2px solid rgba(255,255,255,0.12);
+}
+.p .n { font-size: 34px; opacity: 0.9; }
+.p .t { font-size: 48px; font-weight: bold; direction: ltr; margin-top: 4px; }
+.p .c { font-size: 28px; direction: ltr; height: 34px; margin-top: 4px; color: #f3d48a; }
+.p.past { opacity: 0.55; }
+.p.next {
+  background: rgba(176, 134, 40, 0.45);
+  border-color: #f3d48a;
+}

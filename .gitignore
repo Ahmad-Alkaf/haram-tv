@@ -1,0 +1,17 @@
+# Secrets
+tools/key.txt
+tools/out.json
+
+# Private work log (home network data)
+TV-PLAN.md
+
+# Build output
+build/
+*.ipk
+
+# Local tools and caches
+venv/
+node_modules/
+__pycache__/
+*.pyc
+.claude/settings.local.json

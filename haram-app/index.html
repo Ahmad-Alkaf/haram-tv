@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <title>الحرم المكي</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="picker.css">
+</head>
+<body>
+  <div id="stage"><video id="video" muted autoplay playsinline></video></div>
+
+  <div id="overlay">
+    <div id="status"></div>
+
+    <!-- All text is at the bottom, so the channel labels in the top corners stay clear. -->
+    <div id="bottom">
+      <div id="main">
+        <div id="clock"><span id="hm"></span><span id="sec"></span><span id="ampm"></span></div>
+        <div id="prayers"></div>
+      </div>
+      <div id="info">
+        <div id="dates"><span id="hijri"></span><span class="sep">|</span><span id="greg"></span></div>
+        <div id="azan"></div>
+        <div id="reciter"><span id="quality"></span><span class="item" id="itReciter"><span class="label">القارئ:</span> <span id="sheikh"></span></span> <span class="item" id="itSurah"><span class="label">السورة:</span> <span id="surah"></span></span> <span class="item" id="itSettings"><span class="label">الإعدادات</span></span></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="quran-data.js"></script>
+  <script src="picker.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
